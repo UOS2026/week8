@@ -27,6 +27,10 @@ for fam, study in [('XGBoost', 'opt_xgb'), ('MLP', 'opt_mlp')]:
             kept.append({'step': rs[0]['stage'], 'cfg': acc[0]['cfg'], 'grid': 'provided', 'score': acc[0]['score'],
                          'mean': acc[0]['mean']})
         step = step_of_stage.get(si, len(kept) - 0.5)               # a stage with no gain sits between kept steps
+        if si == 0:   # step 0 is scored at threshold 0.5: its sd must come from the per-seed F1@0.5, not the tuned F1
+            f05 = [s['f1_at_0.5'] for s in Parallel(n_jobs=n_jobs)(delayed(_one)(fam, rs[0]['cfg'], s, 'provided') for s in SEEDS)]
+            assert abs(np.mean(f05) - rs[0]['mean']) < 1e-9, (fam, np.mean(f05), rs[0]['mean'])
+            rs = [{**rs[0], 'sd': float(np.std(f05))}]
         for r in rs:
             variants.append({'Family': fam, 'Stage': r['stage'], 'Stage no': si, 'Step': step, 'Variant': r['label'],
                              'Val Macro-F1 (seed mean)': r['mean'], 'sd': r['sd'], 'Val Macro-F1 (seed 42)': r['seed42'],

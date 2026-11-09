@@ -1,9 +1,17 @@
 # Week 8 — SECOM 반도체 불량 분류: XGBoost vs MLP
 
-> **상태 (2026-11-09):** 단계별 실험, Optuna 탐색, 같은 조건 비교까지 끝났습니다.
-> **Test는 아직 한 번도 돌리지 않았습니다.** 아래 숫자는 모두 Validation 결과입니다.
-> 남은 일: Test를 뺀 노트북 실행 → 결과 보고서 작성 → 확인 후 Test 1회 실행
+> **상태 (2026-11-09): 완료.** 최종 노트북을 UBAI에서 한 번 실행했습니다(FINAL TEST 1회).
+> 제출 파일: `submission/AILAB_w8_2021440014_김명준.ipynb` (+ `SECOM_final_model.joblib`, 실험 CSV)
 > 마감: 2026-11-12 (목) 14:00
+>
+> | | 값 |
+> |---|---|
+> | 최종 모델 (Validation으로 선택) | MLP (Optuna trial 472), seed 42, epoch 136, threshold 0.02 |
+> | Validation Macro-F1 | seed 평균 0.7836 / seed 42 모델 0.7864 |
+> | **Final Test Macro-F1** | **0.5152** (불량 21개 중 2개 탐지, 오경보 19개) |
+>
+> Test 점수가 Validation보다 크게 낮은 이유(불량 10개짜리 Validation에서의 선택 편향)는 보고서 §4.3과 §5에 정리했습니다.
+> 아래 숫자는 FINAL 한 줄을 빼면 모두 Validation 결과입니다.
 
 ## 브랜치
 
@@ -94,6 +102,11 @@
 | `scripts/same_condition.py` | 같은 조건 비교 + bootstrap |
 | `scripts/plot_ladder.py` | 단계별 그래프 |
 | `scripts/build_notebook.py` | 제출 노트북 생성 (`--no-test`면 Test 셀 제외) |
+| `scripts/preflight.py` | Test 실행 전 점검: 최종 설정의 Val 점수 재현, `predict_candidate()` 일치 (Validation만 사용) |
+| `scripts/analysis_val.py` | 보고서용 Validation 분석: bootstrap 구간, threshold/epoch 곡선, 잡은 불량 비교, Optuna 분포 → `results/ubai/analysis_val.json` |
+| `scripts/report.md`, `scripts/finalize.py` | Results Report 원문과, 실행된 노트북에 보고서 셀만 넣는 스크립트 |
+| `final/` | 최종 실행: `AILAB_w8_final.ipynb`(실행 전) → `AILAB_w8_executed.ipynb`, `SECOM_final_model.joblib`, CSV, sbatch, 로그 |
+| `submission/` | 제출용 노트북(실행본 + 보고서 셀만 다름)과 모델, CSV |
 | `ubai/*.sbatch` | UBAI Slurm 작업 스크립트 |
 | `results/ubai/` | UBAI 결과: 단계별 기록(jsonl), Optuna 기록(journal log), 같은 조건 비교, 그래프, 작업 로그 |
 | `results/report_theory.md` | 보고서 §1 알고리즘 설명 초안 |

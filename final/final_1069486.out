@@ -1,0 +1,6 @@
+Mon Nov  9 21:46:54 KST 2026
+n116.hpc
+[NbConvertApp] Converting notebook AILAB_w8_final.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 619218 bytes to AILAB_w8_executed.ipynb
+Mon Nov  9 21:49:53 KST 2026
