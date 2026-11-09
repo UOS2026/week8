@@ -1,0 +1,13 @@
+[5s] stage 1 threshold: 0.6853
+[9s] stage 2 checkpoint rule: best variant 0.7055 -> KEEP; current 0.7055 (seed42 0.7010)
+[16s] stage 3 class weight / focal loss: best variant 0.7160 -> KEEP; current 0.7160 (seed42 0.7010)
+[19s] stage 4 missing values / high-missing columns: best variant 0.7229 -> KEEP; current 0.7229 (seed42 0.7191)
+[23s] stage 5 scaling / outlier clipping: best variant 0.7260 -> KEEP; current 0.7260 (seed42 0.7201)
+[27s] stage 6 hidden layers: best variant 0.7444 -> KEEP; current 0.7444 (seed42 0.7366)
+[33s] stage 7 dropout x weight decay: best variant 0.7444 -> no gain; current 0.7444 (seed42 0.7366)
+[45s] stage 8 learning rate x epochs: best variant 0.7444 -> no gain; current 0.7444 (seed42 0.7366)
+[49s] stage 9 batch size x LR schedule: best variant 0.7444 -> no gain; current 0.7444 (seed42 0.7366)
+[58s] stage 10 oversampling fails with noise: best variant 0.7444 -> no gain; current 0.7444 (seed42 0.7366)
+[63s] stage 11 input noise x BatchNorm: best variant 0.7444 -> no gain; current 0.7444 (seed42 0.7366)
+[66s] stage 12 class weight again: best variant 0.7444 -> no gain; current 0.7444 (seed42 0.7366)
+[68s] stage 13 fine threshold grid: 0.7480 -> KEEP

@@ -1,0 +1,20 @@
+{
+ "n_estimators": 591,
+ "learning_rate": 0.021742095212326663,
+ "max_depth": 5,
+ "min_child_weight": 0.9191836267834756,
+ "subsample": 0.47025376034010913,
+ "colsample_bytree": 0.4464864154973883,
+ "gamma": 0.012872152373689098,
+ "reg_lambda": 67.76224376386106,
+ "reg_alpha": 0.7222906991997103,
+ "scale_pos_weight": 9.638818522053075,
+ "max_delta_step": 8.990823396543368,
+ "prep": {
+  "miss_thr": 0.5,
+  "scale": "standard",
+  "impute": "median",
+  "clip": 0,
+  "select": "none"
+ }
+}

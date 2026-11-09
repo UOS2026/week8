@@ -1,0 +1,6 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+_ubai_tmp/
+pre_official/AILAB_w7_v2.ipynb

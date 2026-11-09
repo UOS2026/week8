@@ -1,0 +1,149 @@
+{
+ "supplied baselines, threshold 0.5": {
+  "XGBoost": {},
+  "MLP": {}
+ },
+ "supplied baselines + Validation threshold": {
+  "XGBoost": {},
+  "MLP": {}
+ },
+ "same input = MLP final preprocessing": {
+  "XGBoost": {
+   "mode": "knn5",
+   "miss_thr": 0.5,
+   "params": {
+    "n_estimators": 68,
+    "learning_rate": 0.024614252517784183,
+    "max_depth": 2,
+    "min_child_weight": 5.897768181729492,
+    "subsample": 0.9988721648623838,
+    "colsample_bytree": 0.7205358094343443,
+    "gamma": 0.517248490183456,
+    "reg_lambda": 4.345556614540971,
+    "reg_alpha": 8.77603275823885,
+    "scale_pos_weight": 13.606541998555732,
+    "max_delta_step": 6.64449428818836
+   },
+   "pre_scale": null
+  },
+  "MLP": {
+   "mode": "knn5",
+   "miss_thr": 0.5,
+   "pre_scale": null,
+   "params": {
+    "clip": 3,
+    "hidden_sizes": [
+     256,
+     128,
+     64
+    ],
+    "dropout": 0.2604973189456191,
+    "weight_decay": 5.700715474378368e-05,
+    "learning_rate": 0.0021690128971662568,
+    "epochs": 210,
+    "batch_size": 256,
+    "sched": null,
+    "norm": "bn",
+    "loss": "bce",
+    "focal_gamma": 1.0,
+    "pos_weight": 1.8462431702361475,
+    "os_ratio": 0.25,
+    "os_noise": 0.48821148978058726,
+    "input_noise": 0.19645185937011206,
+    "ckpt": "val_tuned"
+   }
+  }
+ },
+ "same input = XGBoost final preprocessing": {
+  "XGBoost": {
+   "mode": "mean",
+   "miss_thr": 0.2,
+   "params": {
+    "n_estimators": 68,
+    "learning_rate": 0.024614252517784183,
+    "max_depth": 2,
+    "min_child_weight": 5.897768181729492,
+    "subsample": 0.9988721648623838,
+    "colsample_bytree": 0.7205358094343443,
+    "gamma": 0.517248490183456,
+    "reg_lambda": 4.345556614540971,
+    "reg_alpha": 8.77603275823885,
+    "scale_pos_weight": 13.606541998555732,
+    "max_delta_step": 6.64449428818836
+   }
+  },
+  "MLP": {
+   "mode": "mean",
+   "miss_thr": 0.2,
+   "pre_scale": null,
+   "params": {
+    "clip": 0,
+    "hidden_sizes": [
+     256,
+     128,
+     64
+    ],
+    "dropout": 0.2604973189456191,
+    "weight_decay": 5.700715474378368e-05,
+    "learning_rate": 0.0021690128971662568,
+    "epochs": 210,
+    "batch_size": 256,
+    "sched": null,
+    "norm": "bn",
+    "loss": "bce",
+    "focal_gamma": 1.0,
+    "pos_weight": 1.8462431702361475,
+    "os_ratio": 0.25,
+    "os_noise": 0.48821148978058726,
+    "input_noise": 0.19645185937011206,
+    "ckpt": "val_tuned"
+   }
+  }
+ },
+ "each family final setting": {
+  "XGBoost": {
+   "mode": "mean",
+   "miss_thr": 0.2,
+   "params": {
+    "n_estimators": 68,
+    "learning_rate": 0.024614252517784183,
+    "max_depth": 2,
+    "min_child_weight": 5.897768181729492,
+    "subsample": 0.9988721648623838,
+    "colsample_bytree": 0.7205358094343443,
+    "gamma": 0.517248490183456,
+    "reg_lambda": 4.345556614540971,
+    "reg_alpha": 8.77603275823885,
+    "scale_pos_weight": 13.606541998555732,
+    "max_delta_step": 6.64449428818836
+   }
+  },
+  "MLP": {
+   "mode": "knn5",
+   "miss_thr": 0.5,
+   "pre_scale": null,
+   "params": {
+    "clip": 3,
+    "hidden_sizes": [
+     256,
+     128,
+     64
+    ],
+    "dropout": 0.2604973189456191,
+    "weight_decay": 5.700715474378368e-05,
+    "learning_rate": 0.0021690128971662568,
+    "epochs": 210,
+    "batch_size": 256,
+    "sched": null,
+    "norm": "bn",
+    "loss": "bce",
+    "focal_gamma": 1.0,
+    "pos_weight": 1.8462431702361475,
+    "os_ratio": 0.25,
+    "os_noise": 0.48821148978058726,
+    "input_noise": 0.19645185937011206,
+    "ckpt": "val_tuned"
+   }
+  }
+ }
+}

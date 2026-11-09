@@ -1,0 +1,20 @@
+{
+ "n_layers": 1,
+ "width": 20,
+ "taper": 0.5,
+ "dropout": 0.4527146006826057,
+ "in_drop": 0.37456754313352364,
+ "norm": "ln",
+ "act": "silu",
+ "lr": 0.002392745824214455,
+ "wd": 1.4050491189039577e-05,
+ "epochs": 35,
+ "batch": 256,
+ "noise": 0.17442318218012606,
+ "pos_weight": 1.2550494780979986,
+ "miss_thr": 0.5,
+ "scale": "standard",
+ "impute": "median",
+ "clip": 0,
+ "select": "none"
+}

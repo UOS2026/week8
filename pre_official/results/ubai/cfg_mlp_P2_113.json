@@ -1,0 +1,21 @@
+{
+ "n_layers": 2,
+ "width": 394,
+ "taper": 1.0,
+ "dropout": 0.24019453901503676,
+ "in_drop": 0.3545090852980982,
+ "norm": "ln",
+ "act": "gelu",
+ "lr": 0.0007287002912801237,
+ "wd": 0.024956134471643316,
+ "epochs": 11,
+ "batch": 128,
+ "noise": 0.26408801385572006,
+ "pos_weight": 25.097140572329785,
+ "miss_thr": 0.05,
+ "scale": "quantile",
+ "impute": "knn5",
+ "clip": 3,
+ "select": "none",
+ "ind_thr": 0.05
+}

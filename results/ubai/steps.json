@@ -1,0 +1,222 @@
+{
+ "XGBoost": [
+  {
+   "step": "supplied baseline @0.5",
+   "cfg": {},
+   "grid": "provided",
+   "score": "f1_at_0.5"
+  },
+  {
+   "step": "Validation threshold",
+   "cfg": {},
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "class weight (scale_pos_weight)",
+   "cfg": {
+    "params": {
+     "scale_pos_weight": 30
+    }
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "tree depth",
+   "cfg": {
+    "params": {
+     "scale_pos_weight": 30,
+     "max_depth": 5
+    }
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "trees x learning rate",
+   "cfg": {
+    "params": {
+     "scale_pos_weight": 30,
+     "max_depth": 5,
+     "n_estimators": 600,
+     "learning_rate": 0.05
+    }
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "L2 / L1 regularisation",
+   "cfg": {
+    "params": {
+     "scale_pos_weight": 30,
+     "max_depth": 5,
+     "n_estimators": 600,
+     "learning_rate": 0.05,
+     "reg_lambda": 1,
+     "reg_alpha": 0.5
+    }
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "max_delta_step",
+   "cfg": {
+    "params": {
+     "scale_pos_weight": 30,
+     "max_depth": 5,
+     "n_estimators": 600,
+     "learning_rate": 0.05,
+     "reg_lambda": 1,
+     "reg_alpha": 0.5,
+     "max_delta_step": 3
+    }
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "Optuna search (750 trials)",
+   "cfg": {
+    "mode": "mean",
+    "miss_thr": 0.2,
+    "params": {
+     "n_estimators": 68,
+     "learning_rate": 0.024614252517784183,
+     "max_depth": 2,
+     "min_child_weight": 5.897768181729492,
+     "subsample": 0.9988721648623838,
+     "colsample_bytree": 0.7205358094343443,
+     "gamma": 0.517248490183456,
+     "reg_lambda": 4.345556614540971,
+     "reg_alpha": 8.77603275823885,
+     "scale_pos_weight": 13.606541998555732,
+     "max_delta_step": 6.64449428818836
+    }
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  }
+ ],
+ "MLP": [
+  {
+   "step": "supplied baseline @0.5",
+   "cfg": {},
+   "grid": "provided",
+   "score": "f1_at_0.5"
+  },
+  {
+   "step": "Validation threshold",
+   "cfg": {},
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "checkpoint rule",
+   "cfg": {
+    "params": {
+     "ckpt": "val_tuned"
+    }
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "class weight / focal loss",
+   "cfg": {
+    "params": {
+     "ckpt": "val_tuned",
+     "pos_weight": 2,
+     "loss": "bce"
+    }
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "missing values / high-missing columns",
+   "cfg": {
+    "params": {
+     "ckpt": "val_tuned",
+     "pos_weight": 2,
+     "loss": "bce"
+    },
+    "mode": "knn5",
+    "miss_thr": 0.5
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "scaling / outlier clipping",
+   "cfg": {
+    "params": {
+     "ckpt": "val_tuned",
+     "pos_weight": 2,
+     "loss": "bce",
+     "clip": 3
+    },
+    "mode": "knn5",
+    "miss_thr": 0.5,
+    "pre_scale": null
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "hidden layers",
+   "cfg": {
+    "params": {
+     "ckpt": "val_tuned",
+     "pos_weight": 2,
+     "loss": "bce",
+     "clip": 3,
+     "hidden_sizes": [
+      256,
+      128,
+      64
+     ]
+    },
+    "mode": "knn5",
+    "miss_thr": 0.5,
+    "pre_scale": null
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  },
+  {
+   "step": "Optuna search (750 trials)",
+   "cfg": {
+    "mode": "knn5",
+    "miss_thr": 0.5,
+    "pre_scale": null,
+    "params": {
+     "clip": 3,
+     "hidden_sizes": [
+      256,
+      128,
+      64
+     ],
+     "dropout": 0.2604973189456191,
+     "weight_decay": 5.700715474378368e-05,
+     "learning_rate": 0.0021690128971662568,
+     "epochs": 210,
+     "batch_size": 256,
+     "sched": null,
+     "norm": "bn",
+     "loss": "bce",
+     "focal_gamma": 1.0,
+     "pos_weight": 1.8462431702361475,
+     "os_ratio": 0.25,
+     "os_noise": 0.48821148978058726,
+     "input_noise": 0.19645185937011206,
+     "ckpt": "val_tuned"
+    }
+   },
+   "grid": "provided",
+   "score": "f1_tuned"
+  }
+ ]
+}

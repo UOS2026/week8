@@ -1,0 +1,38 @@
+{
+ "family": "XGBoost",
+ "cfg": {
+  "params": {
+   "scale_pos_weight": 30,
+   "max_depth": 5,
+   "n_estimators": 600,
+   "learning_rate": 0.05,
+   "reg_lambda": 1,
+   "reg_alpha": 0.5,
+   "max_delta_step": 3
+  }
+ },
+ "grid": "provided",
+ "result": {
+  "mean": 0.6809723134939999,
+  "sd": 0.027663807079712773,
+  "seed42": 0.719141323792,
+  "thr42": 0.41000000000000003,
+  "f1_05_mean": 0.5725762149432423,
+  "f1_05_seed42": 0.5760576057605761,
+  "ap_mean": 0.3377303956402712,
+  "epochs": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "per_seed": [
+   0.719141323792,
+   0.684949832776,
+   0.653421633554,
+   0.646396396396,
+   0.700952380952
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "n_estimators": 1414,
+ "learning_rate": 0.009776282607301248,
+ "max_depth": 3,
+ "min_child_weight": 0.5448481998318746,
+ "subsample": 0.4465595415055431,
+ "colsample_bytree": 0.7823877645515802,
+ "gamma": 0.7541296831424268,
+ "reg_lambda": 22.724005682180294,
+ "reg_alpha": 0.0026846448862029295,
+ "scale_pos_weight": 3.8269158052072014,
+ "max_delta_step": 0.6775952952715091,
+ "prep": {
+  "miss_thr": 0.05,
+  "scale": "quantile",
+  "impute": "knn5",
+  "clip": 3,
+  "select": "none",
+  "ind_thr": 0.05
+ }
+}

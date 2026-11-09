@@ -1,0 +1,173 @@
+{
+ "base": {
+  "mlp": {
+   "miss_thr": 0.05,
+   "scale": "quantile",
+   "impute": "knn5",
+   "clip": 3,
+   "select": "none",
+   "n_layers": 3,
+   "width": 40,
+   "taper": 0.5,
+   "dropout": 0.5945788328661408,
+   "in_drop": 0.21352342781590622,
+   "norm": "none",
+   "act": "silu",
+   "lr": 0.0005279661672046757,
+   "wd": 7.204513377996911e-05,
+   "epochs": 14,
+   "batch": 32,
+   "pos_weight": 5.024413534675457,
+   "focal": 0.0,
+   "os_ratio": 1.0,
+   "noise": 0.017900999709996052,
+   "smote": 0.0,
+   "os_noise": 0.15910481051053277,
+   "ind_thr": 0.05
+  }
+ },
+ "runs": [
+  [
+   "mlp_mt0.5_impute_mean",
+   "mlp",
+   {
+    "miss_thr": 0.5,
+    "impute": "mean",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt0.5_impute_median",
+   "mlp",
+   {
+    "miss_thr": 0.5,
+    "impute": "median",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt0.5_impute_zero",
+   "mlp",
+   {
+    "miss_thr": 0.5,
+    "impute": "zero",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt0.5_impute_knn5",
+   "mlp",
+   {
+    "miss_thr": 0.5,
+    "impute": "knn5",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt0.5_impute_iter",
+   "mlp",
+   {
+    "miss_thr": 0.5,
+    "impute": "iter",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt0.5_impute_dae",
+   "mlp",
+   {
+    "miss_thr": 0.5,
+    "impute": "dae",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt0.5_impute_median_ind0.05",
+   "mlp",
+   {
+    "miss_thr": 0.5,
+    "impute": "median",
+    "ind_thr": 0.05
+   }
+  ],
+  [
+   "mlp_mt1.0_impute_mean",
+   "mlp",
+   {
+    "miss_thr": 1.0,
+    "impute": "mean",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt1.0_impute_median",
+   "mlp",
+   {
+    "miss_thr": 1.0,
+    "impute": "median",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt1.0_impute_zero",
+   "mlp",
+   {
+    "miss_thr": 1.0,
+    "impute": "zero",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt1.0_impute_knn5",
+   "mlp",
+   {
+    "miss_thr": 1.0,
+    "impute": "knn5",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt1.0_impute_iter",
+   "mlp",
+   {
+    "miss_thr": 1.0,
+    "impute": "iter",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt1.0_impute_dae",
+   "mlp",
+   {
+    "miss_thr": 1.0,
+    "impute": "dae",
+    "ind_thr": null
+   }
+  ],
+  [
+   "mlp_mt1.0_impute_median_ind0.05",
+   "mlp",
+   {
+    "miss_thr": 1.0,
+    "impute": "median",
+    "ind_thr": 0.05
+   }
+  ],
+  [
+   "mlp_indall_0.05",
+   "mlp",
+   {
+    "ind_thr": 0.05,
+    "ind_all": true
+   }
+  ],
+  [
+   "mlp_indall_0.2",
+   "mlp",
+   {
+    "ind_thr": 0.2,
+    "ind_all": true
+   }
+  ]
+ ]
+}

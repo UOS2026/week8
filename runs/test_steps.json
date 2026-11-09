@@ -1,0 +1,6 @@
+{"XGBoost": [{"step": "supplied baseline @0.5", "cfg": {}, "grid": "provided", "score": "f1_at_0.5"},
+             {"step": "Validation threshold", "cfg": {}, "grid": "provided", "score": "f1_tuned"},
+             {"step": "class weight", "cfg": {"params": {"scale_pos_weight": 7}}, "grid": "provided", "score": "f1_tuned"}],
+ "MLP": [{"step": "supplied baseline @0.5", "cfg": {}, "grid": "provided", "score": "f1_at_0.5"},
+         {"step": "Validation threshold", "cfg": {}, "grid": "provided", "score": "f1_tuned"},
+         {"step": "checkpoint rule", "cfg": {"params": {"ckpt": "val_tuned"}}, "grid": "fine", "score": "f1_tuned"}]}

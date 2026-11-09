@@ -1,0 +1,11 @@
+[3s] stage 1 threshold: 0.6582
+[8s] stage 2 class weight (scale_pos_weight): best variant 0.6682 -> KEEP; current 0.6682 (seed42 0.6580)
+[12s] stage 3 missing values / high-missing columns: best variant 0.6682 -> no gain; current 0.6682 (seed42 0.6580)
+[17s] stage 4 tree depth: best variant 0.6683 -> KEEP; current 0.6683 (seed42 0.6849)
+[47s] stage 5 trees x learning rate: best variant 0.6771 -> KEEP; current 0.6771 (seed42 0.7010)
+[99s] stage 6 row / column subsampling: best variant 0.6771 -> no gain; current 0.6771 (seed42 0.7010)
+[117s] stage 7 min_child_weight x gamma: best variant 0.6771 -> no gain; current 0.6771 (seed42 0.7010)
+[157s] stage 8 L2 / L1 regularisation: best variant 0.6778 -> KEEP; current 0.6778 (seed42 0.7191)
+[169s] stage 9 max_delta_step: best variant 0.6810 -> KEEP; current 0.6810 (seed42 0.7191)
+[187s] stage 10 class weight again: best variant 0.6810 -> no gain; current 0.6810 (seed42 0.7191)
+[193s] stage 11 fine threshold grid: 0.6810 -> no gain
