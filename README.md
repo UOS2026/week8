@@ -54,6 +54,39 @@ The final version compares **93 candidates**: two original baselines, 29 additio
 
 In v5, candidate-level Macro-F1 ties are resolved by higher Validation AP, followed by declaration order. Epoch ties retain the earlier checkpoint. The full experiment tables and analysis are saved in the executed notebooks.
 
+### Validation comparison across versions
+
+The following values come from each archived executed notebook. Each family is evaluated at its own Validation-selected threshold. Later versions retain the earlier candidates, so candidate counts are cumulative. All versions use the same fixed split.
+
+| Version | Candidates | Best XGBoost Macro-F1 | Best MLP Macro-F1 | Selected family | Selected Macro-F1 | Change from previous version |
+|:--|--:|--:|--:|:--|--:|--:|
+| [v1](results/AILAB_w8_v1.ipynb) | 21 | 0.720143 | 0.719324 | XGBoost | 0.720143 | — |
+| [v2](results/AILAB_w8_v2.ipynb) | 45 | 0.720143 | 0.720143 | XGBoost | 0.720143 | +0.000000 |
+| [v3](results/AILAB_w8_v3.ipynb) | 61 | 0.720143 | 0.736577 | MLP | 0.736577 | +0.016435 |
+| [v4](results/AILAB_w8_v4.ipynb) | 73 | 0.720143 | 0.736577 | MLP | 0.736577 | +0.000000 |
+| [v5](results/AILAB_w8_v5.ipynb) | 93 | 0.720143 | **0.754961** | **MLP** | **0.754961** | **+0.018384** |
+
+Changes are calculated from the unrounded saved scores. The selected models were `XGB_deeper_reg` in v1/v2, `V3_MLP_decay0003` in v3/v4, and `V5_MLP_wd6em3_wide` in v5. The selected Macro-F1 increased by approximately **0.034818** from v1 to v5, while the best XGBoost score remained unchanged.
+
+#### Error trade-offs of the selected models
+
+| Version | False positives | False negatives | Fail Precision | Fail Recall | Fail F1 | AP | Threshold |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| v1 | 3 | 6 | 0.571429 | 0.400000 | 0.470588 | 0.259660 | 0.261219 |
+| v2 | 3 | 6 | 0.571429 | 0.400000 | 0.470588 | 0.259660 | 0.261219 |
+| v3 | 2 | 6 | 0.666667 | 0.400000 | 0.500000 | 0.384419 | 0.693931 |
+| v4 | 2 | 6 | 0.666667 | 0.400000 | 0.500000 | 0.384419 | 0.693931 |
+| v5 | **1** | 6 | **0.800000** | 0.400000 | **0.533333** | **0.443176** | 0.936356 |
+
+- **v1 to v2:** the MLP caught up with XGBoost, but the overall best Macro-F1 did not increase. The original declaration-order tie-break retained XGBoost.
+- **v2 to v3:** the MLP with weight decay `0.003` reduced false positives from three to two while detecting four failures, raising Macro-F1 to `0.736577`.
+- **v3 to v4:** additional local tuning did not improve the highest Macro-F1. The new weight-decay `0.006` model tied that score and had higher AP (`0.400684`), but the historical declaration-order rule retained the earlier model. The table reports that actual selection.
+- **v4 to v5:** widening the MLP to `(256, 128)` with weight decay `0.006` reduced false positives to one and increased AP to `0.443176`, producing the highest Validation Macro-F1.
+
+Across the selected models, **Fail Recall stayed at 0.4**: four of ten Validation failures were detected. The Macro-F1 gains therefore came from fewer false alarms rather than increased failure detection. The thresholds are model-specific and must remain paired with their fitted weights and preprocessing.
+
+These are Validation selection results, not proof of improved generalization. Repeated candidate, checkpoint, and threshold comparisons on only ten Validation failures can favor configurations that do not transfer to Test; the final Test results below show this limitation.
+
 ## Selected final model
 
 **Experiment:** `V5_MLP_wd6em3_wide`
