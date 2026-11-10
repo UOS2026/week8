@@ -6,12 +6,14 @@
 >
 > | | 값 |
 > |---|---|
-> | 최종 모델 (Validation으로 선택) | MLP (Optuna trial 472), seed 42, epoch 136, threshold 0.02 |
-> | Validation Macro-F1 | seed 평균 0.7836 / seed 42 모델 0.7864 |
-> | **Final Test Macro-F1** | **0.5152** (불량 21개 중 2개 탐지, 오경보 19개) |
+> | 모델 (Validation으로 선택) | Validation Macro-F1 | **Test Macro-F1** (각 1회) |
+> |---|---|---|
+> | **MLP = 최종 모델** (Optuna trial 472, seed 42, epoch 136, threshold 0.02) | 0.7836 (seed 평균) / 0.7864 | **0.5152** (불량 21개 중 2개 탐지, 오경보 19개) |
+> | XGBoost (Optuna trial 238, seed 42, threshold 0.70) | 0.7191 / 0.7191 | **0.5261** (불량 1개 탐지, 오경보 1개) |
 >
-> Test 점수가 Validation보다 크게 낮은 이유(불량 10개짜리 Validation에서의 선택 편향)는 보고서 §4.3과 §5에 정리했습니다.
-> 아래 숫자는 FINAL 한 줄을 빼면 모두 Validation 결과입니다.
+> 비교 과제이므로 두 모델을 Test로 각각 한 번씩 평가했습니다. 교수님의 FINAL TEST 셀이 한 번 실행되면서 두 모델을 각각 한 번 평가합니다. 최종 모델은 Test 전에 Validation으로 정했습니다.
+> 두 모델 모두 Validation보다 크게 떨어졌고(모두 정상으로 판정하면 0.483), Test에서의 차이는 표본 잡음 안에 있습니다. 원인(불량 10개짜리 Validation에서의 선택 편향)은 보고서 §4.3과 §5에 정리했습니다.
+> 아래 숫자는 모두 Validation 결과입니다.
 
 ## 브랜치
 
