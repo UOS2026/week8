@@ -105,6 +105,7 @@
 | `scripts/plot_ladder.py` | 단계별 그래프 |
 | `scripts/build_notebook.py` | 제출 노트북 생성 (`--no-test`면 Test 셀 제외) |
 | `scripts/preflight.py` | Test 실행 전 점검: 최종 설정의 Val 점수 재현, `predict_candidate()` 일치 (Validation만 사용) |
+| `scripts/ensemble_val.py` | 참고 분석(최종 모델 아님): 두 모델의 판정을 OR/AND/순위 평균으로 합친 결과, Validation만 사용 → `results/ubai/ensemble_val.json` |
 | `scripts/analysis_val.py` | 보고서용 Validation 분석: bootstrap 구간, threshold/epoch 곡선, 잡은 불량 비교, Optuna 분포 → `results/ubai/analysis_val.json` |
 | `scripts/report.md`, `scripts/finalize.py` | Results Report 원문과, 실행된 노트북에 보고서 셀만 넣는 스크립트 |
 | `final/` | 최종 실행: `AILAB_w8_final.ipynb`(실행 전) → `AILAB_w8_executed.ipynb`, `SECOM_final_model.joblib`, CSV, sbatch, 로그 |
