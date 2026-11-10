@@ -112,6 +112,8 @@
 | `submission/` | 제출용 노트북(실행본 + 보고서 셀만 다름)과 모델, CSV |
 | `ubai/*.sbatch` | UBAI Slurm 작업 스크립트 |
 | `results/ubai/` | UBAI 결과: 단계별 기록(jsonl), Optuna 기록(journal log), 같은 조건 비교, 그래프, 작업 로그 |
+| `results/ubai/before_sdfix/` | 0단계 sd 오류(XGBoost 0.017 → 0)를 고치기 전의 `steps.json`과 전체 변형 CSV (고친 뒤와 다른 곳은 그 sd 값 하나) |
+| `results/ubai/cancelled_custom_search/` | 처음 만든 탐색 코드(`w8lib.py`, `search.py`)로 돌리다 중단한 Optuna 기록과 로그. `v2.py`/`ladder.py` 방식으로 바꾸면서 중단했고, 결과로 쓰지 않음 |
 | `results/report_theory.md` | 보고서 §1 알고리즘 설명 초안 |
 | `runs/` | 노트북 생성 테스트 (Test 제외 실행본) |
 | `pre_official/` | 공식 노트북이 나오기 전(11-06)에 한 실험. 규칙이 달라서(Train+Val CV) **결과로 쓰지 않음** |
